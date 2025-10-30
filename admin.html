@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin - Reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+      header { padding: 16px 24px; background: #0d2a6b; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+      header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+      .logout { color: #fff; text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 6px; background: rgba(255,255,255,0.2); }
+      .logout:hover { background: rgba(255,255,255,0.3); }
+      main { max-width: 1400px; margin: 24px auto; padding: 0 24px; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+      .stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+      .stat-card h3 { margin: 0 0 8px; font-size: 14px; color: #64748b; font-weight: 600; }
+      .stat-card .value { font-size: 32px; font-weight: 700; color: #0d2a6b; }
+      .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+      .review-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); overflow: hidden; }
+      .review-card .header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+      .review-card .email { font-size: 13px; color: #64748b; font-weight: 600; }
+      .review-card .date { font-size: 12px; color: #94a3b8; }
+      .stars-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 12px; margin: 12px 0; }
+      .stars-row label { font-size: 12px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .stars-display { display: inline-flex; gap: 4px; min-width: 110px; justify-self: start; }
+      .stars-display svg { vertical-align: middle; margin-right: 4px; }
+      .comment { margin-top: 12px; padding-top: 12px; border-top: 1px solid #f1f5f9; font-size: 14px; color: #334155; line-height: 1.5; }
+      .comment:empty { display: none; }
+      .loading { text-align: center; padding: 40px; color: #64748b; }
+      .error { text-align: center; padding: 40px; color: #b91c1c; }
+      .empty { text-align: center; padding: 40px; color: #64748b; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Admin Panel - Vlerësimet</h1>
+      <div>
+        <a href="./index.html" class="logout" style="margin-right: 10px;">Login/Signup</a>
+        <button id="deleteAll" class="logout" style="margin-right: 10px; background:#dc2626">Fshi të gjitha</button>
+      </div>
+    </header>
+    <main>
+      <div class="stats" id="stats"></div>
+      <div class="reviews-grid" id="reviewsGrid">
+        <div class="loading">Duke ngarkuar...</div>
+      </div>
+    </main>
+    <!-- Firebase SDKs -->
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+      import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+      import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+      import { firebaseConfig } from './firebase-config.js';
+      
+      window.app = initializeApp(firebaseConfig);
+      window.auth = getAuth(window.app);
+      window.db = getFirestore(window.app);
+      
+      // Check if admin
+      onAuthStateChanged(window.auth, (user) => {
+        if (!user) {
+          window.location.href = './index.html';
+        } else if (user.email !== 'alkeocepani7@gmail.com') {
+          alert('Nuk keni akses në këtë faqe.');
+          window.location.href = './index.html';
+        }
+      });
+    </script>
+    <script src="./admin.js" type="module"></script>
+  </body>
+</html>
+

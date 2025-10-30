@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesimi i Gjermanishtes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif; }
+      header { padding: 20px; text-align: center; background: #0d2a6b; color: #fff; }
+      header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+      main { min-height: calc(100vh - 80px); display: grid; place-items: center; padding: 24px; }
+      .card { width: 100%; max-width: 460px; background: #fff; color: #111; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; overflow: hidden; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .tab { padding: 14px; text-align: center; cursor: pointer; background: #f3f4f6; border: none; font-weight: 600; }
+      .tab.active { background: #ffffff; color: #0d2a6b; border-bottom: 2px solid #0d2a6b; }
+      form { padding: 20px; display: none; }
+      form.active { display: block; }
+      label { display: block; font-size: 13px; margin: 10px 0 6px; color: #374151; }
+      input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; }
+      button[type=submit] { margin-top: 16px; width: 100%; padding: 12px 14px; background: #0d2a6b; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+      .msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
+      .success { color: #065f46; }
+      .error { color: #b91c1c; }
+      .note { font-size: 12px; color: #6b7280; margin-top: 12px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Mesimi i Gjermanishtes relative setzen/pronomen (peremrat/fjalte lidhore)</h1>
+    </header>
+    <main>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="signup">Sign Up</button>
+        </div>
+        <form id="loginForm" class="active">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" placeholder="ju@example.com" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Krijo passwordin" required />
+          <button type="submit">Login</button>
+          <div id="loginMsg" class="msg"></div>
+          <div class="note">Mos e ndani passwordinme askënd.</div>
+        </form>
+        <form id="signupForm">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" name="email" type="email" placeholder="ju@example.com" required />
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" name="password" type="password" placeholder="Krijo passwordin" required />
+          <button type="submit">Krijo llogari</button>
+          <div id="signupMsg" class="msg"></div>
+          <div class="note">Llogaria juaj ruhet në mënyrë të sigurt dhe mund të përdoret më vonë.</div>
+        </form>
+      </div>
+    </main>
+    <!-- Firebase SDKs (CDN ESM imports) -->
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+      import { getAuth } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+      import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+      import { firebaseConfig } from './firebase-config.js';
+
+      window.app = initializeApp(firebaseConfig);
+      window.auth = getAuth(window.app);
+      window.db = getFirestore(window.app);
+    </script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
+
+
